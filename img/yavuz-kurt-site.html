@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yavuz Kurt - Kişisel Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1e293b 0%, #1e3a8a 50%, #1e293b 100%);
+            color: white;
+        }
+
+        .container {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .bounce-element {
+            position: absolute;
+            animation: bounce-slow 4s ease-in-out infinite;
+        }
+
+        .sparkle-element {
+            position: absolute;
+            animation: sparkle 5s ease-in-out infinite;
+        }
+
+        .spin-element {
+            position: absolute;
+            animation: spin-slow 20s linear infinite;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #60a5fa, #a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #60a5fa;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            padding: 5rem 1.5rem 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fade-in-up 0.8s ease-out;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #60a5fa, #a855f7, #22d3ee);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: #93c5fd;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .skill-badge {
+            background: rgba(30, 58, 138, 0.3);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-badge:hover {
+            background: rgba(30, 64, 175, 0.4);
+        }
+
+        .hero-button {
+            background: linear-gradient(45deg, #2563eb, #7c3aed);
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+        }
+
+        .hero-button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #1d4ed8, #6d28d9);
+        }
+
+        /* Card Styles */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(30, 58, 138, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 1000px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .separator {
+            width: 100%;
+            height: 1px;
+            background: rgba(59, 130, 246, 0.5);
+            margin: 1.5rem 0;
+        }
+
+        .about-greeting {
+            font-size: 1.5rem;
+            color: #93c5fd;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .about-description {
+            font-size: 1.125rem;
+            color: #cbd5e1;
+            text-align: center;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .highlight-card {
+            background: rgba(30, 58, 138, 0.2);
+            border: 1px solid rgba(29, 78, 216, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .highlight-card:hover {
+            background: rgba(30, 64, 175, 0.3);
+        }
+
+        .highlight-icon {
+            width: 2rem;
+            height: 2rem;
+            margin: 0 auto 1rem;
+            color: #60a5fa;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: rgba(30, 58, 138, 0.2);
+            border: 1px solid rgba(29, 78, 216, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .game-card:hover {
+            background: rgba(30, 64, 175, 0.3);
+            transform: scale(1.05);
+        }
+
+        .game-button {
+            width: 100%;
+            background: linear-gradient(45deg, #7c3aed, #2563eb);
+            border: none;
+            color: white;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .game-button:hover {
+            background: linear-gradient(45deg, #6d28d9, #1d4ed8);
+        }
+
+        .contact-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .social-button {
+            border: 1px solid #2563eb;
+            background: transparent;
+            color: #60a5fa;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .social-button:hover {
+            background: #2563eb;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            border: 1px solid rgba(30, 58, 138, 0.5);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: white;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #60a5fa;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-button {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .discord-button {
+            background: #5865f2;
+            color: white;
+        }
+
+        .discord-button:hover {
+            background: #4752c4;
+        }
+
+        .instagram-button {
+            background: linear-gradient(45deg, #e91e63, #f06292);
+            color: white;
+        }
+
+        .instagram-button:hover {
+            background: linear-gradient(45deg, #c2185b, #e91e63);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce-slow {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(180deg);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                transform: scale(1) rotate(45deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.2) rotate(225deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.5rem;
+            }
+            
+            .nav-link {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.875rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-social {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+
+        ::selection {
+            background: #3b82f6;
+            color: white;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Animated Background -->
+        <div class="animated-bg" id="animatedBg">
+            <!-- Background elements will be added by JavaScript -->
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-logo">Yavuz Kurt</div>
+                <div class="nav-links">
+                    <button class="nav-link active" onclick="scrollToSection('home')">Ana Sayfa</button>
+                    <button class="nav-link" onclick="scrollToSection('about')">Hakkımda</button>
+                    <button class="nav-link" onclick="scrollToSection('games')">Oyunlar</button>
+                    <button class="nav-link" onclick="scrollToSection('contact')">İletişim</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Yavuz Kurt</h1>
+                <p class="hero-subtitle">Oyun tutkunu, teknoloji sevdalısı ve yaratıcı düşünür</p>
+                <div class="skills">
+                    <span class="skill-badge" onclick="handleSkillClick('Gaming')">Gaming</span>
+                    <span class="skill-badge" onclick="handleSkillClick('Teknoloji')">Teknoloji</span>
+                    <span class="skill-badge" onclick="handleSkillClick('Eğlence')">Eğlence</span>
+                </div>
+                <button class="hero-button" onclick="scrollToSection('about')">Beni Keşfet</button>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="card">
+                <h2 class="card-title">Hakkımda</h2>
+                <div class="separator"></div>
+                <div class="about-greeting">Merhaba ben Yavuz Kurt</div>
+                <div class="about-description">
+                    Oyun dünyasının tutkulu bir keşifçisiyim. Clash Royale'den dijital maceralara, teknolojiden yaratıcı projelere kadar geniş bir yelpazede ilgi alanlarım var. Sürekli öğrenmeyi seven, yenilikçi fikirlerle dolu biriyim.
+                </div>
+                <div class="highlights">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">🎮</div>
+                        <h3>Oyun Tutkusu</h3>
+                        <p>Strateji oyunları ve rekabetçi gaming</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="highlight-icon">⚡</div>
+                        <h3>Teknoloji Meraklısı</h3>
+                        <p>Yeni teknolojileri keşfetme ve öğrenme</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="highlight-icon">⚔️</div>
+                        <h3>Yaratıcı Düşünür</h3>
+                        <p>İnovatif çözümler ve yaratıcı projeler</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="section">
+            <div class="card">
+                <h2 class="card-title">Oyunlar</h2>
+                <div class="separator"></div>
+                <div class="games-grid">
+                    <div class="game-card">
+                        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                            <div style="color: #60a5fa; margin-right: 0.75rem; font-size: 1.5rem;">⚔️</div>
+                            <h3 style="color: white; font-size: 1.25rem; font-weight: bold;">Clash Royale</h3>
+                        </div>
+                        <p style="color: #cbd5e1; margin-bottom: 1rem;">Strateji ve hızlı düşünme becerileriyle arena batı karışları</p>
+                        <button class="game-button" onclick="alert('Clash Royale linkini ekleyeceğiz!')">Oyna</button>
+                    </div>
+                    <div class="game-card">
+                        <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                            <div style="color: #60a5fa; margin-right: 0.75rem; font-size: 1.5rem;">🎮</div>
+                            <h3 style="color: white; font-size: 1.25rem; font-weight: bold;">Favori Oyunlarım</h3>
+                        </div>
+                        <p style="color: #cbd5e1; margin-bottom: 1rem;">MTA SAN ANDREAS, MINECRAFT, COUNTER STRIKE 2</p>
+                        <button class="game-button" onclick="alert('Favori oyunlar linkini ekleyeceğiz!')">Oyna</button>
+                    </div>
+                </div>
+                <div class="text-center mb-8" style="margin-top: 2rem;">
+                    <p style="color: #94a3b8; margin-bottom: 1rem;">Daha fazla oyun için bağlantını paylaş!</p>
+                    <button 
+                        style="border: 1px solid #2563eb; background: transparent; color: #60a5fa; padding: 0.75rem 1.5rem; border-radius: 0.5rem; cursor: pointer; transition: all 0.3s;"
+                        onmouseover="this.style.background='#2563eb'; this.style.color='white'"
+                        onmouseout="this.style.background='transparent'; this.style.color='#60a5fa'"
+                        onclick="window.open('https://www.instagram.com/yavuz.krt06?igsh=MW5vdXQyaW5laDE0eQ%3D%3D', '_blank')"
+                    >
+                        Link Ekle
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="card">
+                <h2 class="card-title">İletişim</h2>
+                <div class="separator"></div>
+                <div class="text-center mb-8">
+                    <p style="font-size: 1.25rem; color: #93c5fd; margin-bottom: 2rem;">
+                        Benimle iletişime geçmek ister misin?
+                    </p>
+                    <div class="contact-social">
+                        <button class="social-button" onclick="window.open('mailto:Yavuzkurtt06@gmail.com', '_blank')">
+                            <span>📧</span> Email
+                        </button>
+                        <button class="social-button" onclick="alert('GitHub profilini ekleyeceğiz!')">
+                            <span>🐙</span> GitHub
+                        </button>
+                        <button class="social-button" onclick="alert('LinkedIn profilini ekleyeceğiz!')">
+                            <span>💼</span> LinkedIn
+                        </button>
+                    </div>
+                    <div style="color: #94a3b8;">
+                        <p>Email: Yavuzkurtt06@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Modal -->
+        <div id="technologyModal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <h2 class="modal-title">Teknoloji Bağlantıları</h2>
+                <div class="modal-buttons">
+                    <button class="modal-button discord-button" onclick="openDiscord()">Discord</button>
+                    <button class="modal-button instagram-button" onclick="openInstagram()">Instagram</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated background elements
+        function createAnimatedBackground() {
+            const bg = document.getElementById('animatedBg');
+            
+            const elements = [
+                // Floating crowns
+                { type: 'bounce', style: 'width: 32px; height: 32px; background: linear-gradient(45deg, #fbbf24, #f59e0b); border-radius: 50%; box-shadow: 0 4px 8px rgba(0,0,0,0.2);', top: '20%', left: '10%' },
+                { type: 'bounce', style: 'width: 24px; height: 24px; background: linear-gradient(45deg, #a855f7, #ec4899); border-radius: 50%; box-shadow: 0 4px 8px rgba(0,0,0,0.2); animation-delay: 1s;', top: '15%', right: '15%' },
+                
+                // Magical particles
+                { type: 'floating', style: 'width: 16px; height: 16px; background: linear-gradient(45deg, #22d3ee, #3b82f6); transform: rotate(45deg); box-shadow: 0 4px 8px rgba(0,0,0,0.2);', top: '25%', left: '25%' },
+                { type: 'floating', style: 'width: 20px; height: 20px; background: linear-gradient(45deg, #10b981, #059669); transform: rotate(45deg); box-shadow: 0 4px 8px rgba(0,0,0,0.2); animation-delay: 2s;', top: '75%', right: '25%' },
+                
+                // Sword/Shield elements
+                { type: 'sparkle', style: 'width: 48px; height: 8px; background: linear-gradient(45deg, #2563eb, #7c3aed); border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);', top: '50%', left: '8%' },
+                { type: 'sparkle', style: 'width: 40px; height: 40px; background: linear-gradient(135deg, #ea580c, #dc2626); border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); transform: rotate(12deg); animation-delay: 1.5s;', bottom: '25%', right: '12%' },
+                
+                // Lightning effects
+                { type: 'sparkle', style: 'width: 4px; height: 64px; background: linear-gradient(to bottom, #fbbf24, #f59e0b, transparent); box-shadow: 0 0 8px rgba(251,191,36,0.5); transform: rotate(12deg); animation-delay: 3s;', top: '16%', left: '33%' },
+                
+                // Gem-like elements  
+                { type: 'sparkle', style: 'width: 24px; height: 24px; background: linear-gradient(135deg, #f472b6, #7c3aed); transform: rotate(45deg); box-shadow: 0 4px 8px rgba(0,0,0,0.2); animation-delay: 2.5s;', top: '66%', left: '16%' },
+                { type: 'sparkle', style: 'width: 16px; height: 16px; background: linear-gradient(135deg, #10b981, #0d9488); transform: rotate(45deg); box-shadow: 0 4px 8px rgba(0,0,0,0.2);', top: '33%', right: '20%' },
+                
+                // Floating orbs
+                { type: 'floating', style: 'width: 32px; height: 32px; background: radial-gradient(circle, rgba(96,165,250,0.6) 0%, rgba(30,58,138,0.2) 100%); border-radius: 50%; filter: blur(2px);', bottom: '25%', right: '25%' },
+                { type: 'floating', style: 'width: 24px; height: 24px; background: radial-gradient(circle, rgba(147,51,234,0.6) 0%, rgba(88,28,135,0.2) 100%); border-radius: 50%; filter: blur(2px); animation-delay: 1.5s;', top: '50%', right: '16%' },
+            ];
+            
+            elements.forEach(el => {
+                const div = document.createElement('div');
+                div.className = el.type + '-element';
+                div.style.cssText = el.style;
+                
+                if (el.top) div.style.top = el.top;
+                if (el.bottom) div.style.bottom = el.bottom;
+                if (el.left) div.style.left = el.left;
+                if (el.right) div.style.right = el.right;
+                
+                bg.appendChild(div);
+            });
+
+            // Add spinning rings
+            const ring1 = document.createElement('div');
+            ring1.className = 'spin-element';
+            ring1.style.cssText = 'bottom: 33%; left: 33%; width: 80px; height: 80px; border: 2px solid rgba(59,130,246,0.3); border-radius: 50%;';
+            bg.appendChild(ring1);
+
+            const ring2 = document.createElement('div');
+            ring2.className = 'spin-element';
+            ring2.style.cssText = 'top: 20%; right: 33%; width: 64px; height: 64px; border: 2px solid rgba(34,211,238,0.3); border-radius: 50%; animation-delay: 4s;';
+            bg.appendChild(ring2);
+        }
+
+        // Navigation functionality
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // Skill badge functionality
+        function handleSkillClick(skill) {
+            if (skill === 'Gaming') {
+                window.open('https://drive.google.com/drive/my-drive?hl=tr', '_blank');
+            } else if (skill === 'Teknoloji') {
+                openModal();
+            }
+            // Eğlence için henüz işlem yok
+        }
+
+        // Modal functionality
+        function openModal() {
+            document.getElementById('technologyModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('technologyModal').classList.remove('active');
+        }
+
+        function openDiscord() {
+            window.open('https://discord.gg/pxygVF7R', '_blank');
+            closeModal();
+        }
+
+        function openInstagram() {
+            window.open('https://www.instagram.com/yavuz.krt06?igsh=MW5vdXQyaW5laDE0eQ%3D%3D', '_blank');
+            closeModal();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('technologyModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Intersection Observer for nav links
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.textContent.toLowerCase() === getNavText(id)) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.7 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        function getNavText(id) {
+            const mapping = {
+                'home': 'ana sayfa',
+                'about': 'hakkımda', 
+                'games': 'oyunlar',
+                'contact': 'i̇letişim'
+            };
+            return mapping[id] || id;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createAnimatedBackground();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yavuz Kurt - Kişisel Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Animated Background -->
+        <div class="animated-bg" id="animatedBg">
+            <!-- Background elements will be added by JavaScript -->
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-logo">Yavuz Kurt</div>
+                <div class="nav-links">
+                    <button class="nav-link active" onclick="scrollToSection('home')">Ana Sayfa</button>
+                    <button class="nav-link" onclick="scrollToSection('about')">Hakkımda</button>
+                    <button class="nav-link" onclick="scrollToSection('games')">Oyunlar</button>
+                    <button class="nav-link" onclick="scrollToSection('contact')">İletişim</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Yavuz Kurt</h1>
+                <p class="hero-subtitle">Oyun tutkunu, teknoloji sevdalısı ve yaratıcı düşünür</p>
+                <div class="skills">
+                    <span class="skill-badge" onclick="handleSkillClick('Gaming')">Gaming</span>
+                    <span class="skill-badge" onclick="handleSkillClick('Teknoloji')">Teknoloji</span>
+                    <span class="skill-badge" onclick="handleSkillClick('Eğlence')">Eğlence</span>
+                </div>
+                <button class="hero-button" onclick="scrollToSection('about')">Beni Keşfet</button>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="card">
+                <h2 class="card-title">Hakkımda</h2>
+                <div class="separator"></div>
+                <div class="about-greeting">Merhaba ben Yavuz Kurt</div>
+                <div class="about-description">
+                    Oyun dünyasının tutkulu bir keşifçisiyim. Clash Royale'den dijital maceralara, teknolojiden yaratıcı projelere kadar geniş bir yelpazede ilgi alanlarım var. Sürekli öğrenmeyi seven, yenilikçi fikirlerle dolu biriyim.
+                </div>
+                <div class="highlights">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">🎮</div>
+                        <h3>Oyun Tutkusu</h3>
+                        <p>Strateji oyunları ve rekabetçi gaming</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="highlight-icon">⚡</div>
+                        <h3>Teknoloji Meraklısı</h3>
+                        <p>Yeni teknolojileri keşfetme ve öğrenme</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="highlight-icon">⚔️</div>
+                        <h3>Yaratıcı Düşünür</h3>
+                        <p>İnovatif çözümler ve yaratıcı projeler</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="section">
+            <div class="card">
+                <h2 class="card-title">Oyunlar</h2>
+                <div class="separator"></div>
+                <div class="games-grid">
+                    <div class="game-card">
+                        <div class="game-header">
+                            <div class="game-icon">⚔️</div>
+                            <h3 class="game-title">Clash Royale</h3>
+                        </div>
+                        <p class="game-description">Strateji ve hızlı düşünme becerileriyle arena batı karışları</p>
+                        <button class="game-button" onclick="alert('Clash Royale linkini ekleyeceğiz!')">Oyna</button>
+                    </div>
+                    <div class="game-card">
+                        <div class="game-header">
+                            <div class="game-icon">🎮</div>
+                            <h3 class="game-title">Favori Oyunlarım</h3>
+                        </div>
+                        <p class="game-description">MTA SAN ANDREAS, MINECRAFT, COUNTER STRIKE 2</p>
+                        <button class="game-button" onclick="alert('Favori oyunlar linkini ekleyeceğiz!')">Oyna</button>
+                    </div>
+                </div>
+                <div class="games-footer">
+                    <p class="games-footer-text">Daha fazla oyun için bağlantını paylaş!</p>
+                    <button class="link-button" onclick="openInstagramProfile()">Link Ekle</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="card">
+                <h2 class="card-title">İletişim</h2>
+                <div class="separator"></div>
+                <div class="contact-content">
+                    <p class="contact-subtitle">Benimle iletişime geçmek ister misin?</p>
+                    <div class="contact-social">
+                        <button class="social-button" onclick="openEmail()">
+                            <span class="social-icon">📧</span> Email
+                        </button>
+                        <button class="social-button" onclick="alert('GitHub profilini ekleyeceğiz!')">
+                            <span class="social-icon">🐙</span> GitHub
+                        </button>
+                        <button class="social-button" onclick="alert('LinkedIn profilini ekleyeceğiz!')">
+                            <span class="social-icon">💼</span> LinkedIn
+                        </button>
+                    </div>
+                    <div class="contact-email">
+                        <p>Email: Yavuzkurtt06@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Modal -->
+        <div id="technologyModal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <h2 class="modal-title">Teknoloji Bağlantıları</h2>
+                <div class="modal-buttons">
+                    <button class="modal-button discord-button" onclick="openDiscord()">Discord</button>
+                    <button class="modal-button instagram-button" onclick="openInstagram()">Instagram</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
